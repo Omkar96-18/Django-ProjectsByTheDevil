@@ -15,8 +15,6 @@ A beginner-friendly **Simple Blog Application** built with **Django** for the ba
 
 ## 📸 Screenshots
 
-> Add screenshots of your blog pages below (e.g. homepage, blog list, blog detail)
-
 1. **Home Page**
    ![Home Page](images/home.png)
 
