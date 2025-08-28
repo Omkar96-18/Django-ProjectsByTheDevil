@@ -1,0 +1,49 @@
+<!-- blog/templates/blog/index.html -->
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Index</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>All Blog Posts</h1>
+
+        <div class="category-tabs">
+            {% for post in posts %}
+                {% for category in post.categories.all %}
+                    <button class="category-tab" data-href="{% url 'blog_category' category.name %}">
+                        {{ category.name }}
+                    </button>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <div>
+        {% for post in posts %}
+            <div class="post">
+                <h2><a href="{% url 'blog_detail' post.pk %}">{{ post.title }}</a></h2>
+                <p>{{ post.created_on|date:"F d, Y" }}</p>
+                <p>{{ post.content|truncatewords:30 }}</p>
+            </div>
+        {% empty %}
+            <p>No blog posts available.</p>
+        {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabs = document.querySelectorAll(".category-tab");
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    window.location.href = tab.dataset.href;
+                })
+            })
+        })
+    </script>
+</body>
+</html>

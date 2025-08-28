@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Category: {{ category }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body class="center-page">
+    <div class="container">
+        <h1 class="page-title">Posts in "{{ category }}"</h1>
+
+        {% for post in posts %}
+            <div class="post">
+                <h2><a href="{% url 'blog_detail' post.pk %}">{{ post.title }}</a></h2>
+                <p>{{ post.created_on|date:"F d, Y" }}</p>
+                <div class="post-body">{{ post.content|truncatewords:50 }}</div>
+            </div>
+        {% empty %}
+            <p>No posts found in this category.</p>
+        {% endfor %}
+
+        <a href="{% url 'blog_index' %}" class="back-link">← Back to all posts</a>
+    </div>
+</body>
+</html>

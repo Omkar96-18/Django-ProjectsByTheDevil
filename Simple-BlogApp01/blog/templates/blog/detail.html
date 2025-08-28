@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body class="center-page">
+    <div class="container">
+        <h1 class="page-title">{{ post.title }}</h1>
+        <p><strong>Published on:</strong> {{ post.created_on|date:"F d, Y" }}</p>
+
+        <div class="category-links">
+            {% for category in post.categories.all %}
+                <a href="{% url 'blog_category' category.name %}">{{ category.name }}</a>
+            {% empty %}
+                <span>No categories</span>
+            {% endfor %}
+        </div>
+
+        <div class="post-body">{{ post.content|linebreaks }}</div>
+
+        <div class="comment-section">
+            <h2>Comments</h2>
+            {% for c in comment %}
+                <div class="comment">
+                    <strong>{{ c.author }}</strong><br>
+                    {{ c.body|linebreaks }}
+                </div>
+            {% empty %}
+                <p>No comments yet.</p>
+            {% endfor %}
+
+            <h3>Leave a Comment</h3>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Submit Comment</button>
+            </form>
+        </div>
+
+        <a href="{% url 'blog_index' %}" class="back-link">← Back to all posts</a>
+    </div>
+</body>
+</html>
