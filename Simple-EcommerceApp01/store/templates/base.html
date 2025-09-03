@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Store{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body class="{% if request.COOKIES.theme == 'dark' %}dark{% endif %}">
+    <header>
+        <nav>
+            <a href="{% url 'homepage' %}">Home</a>
+            <a href="{% url 'cart' %}">Cart</a>
+            <a href="{% url 'orders' %}">Orders</a>
+            {% if request.session.customer %}
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Signup</a>
+            {% endif %}
+            
+            <!-- Optional theme toggle script/button -->
+            <div class="theme-toggle">
+                <button onclick="toggleTheme()">Theme 🌓</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2025 My Store</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark');
+            document.cookie = "theme=" + (body.classList.contains('dark') ? "dark" : "light") + "; path=/";
+        }
+    </script>
+
+</body>
+</html>
