@@ -46,3 +46,28 @@ git clone https://github.com/devilAtlastBreath/Simple-EcommerceApp01.git
 cd Simple-EcommerceApp01
 
 ```
+
+### 2. How to get Start
+```bash
+# Create virtual environment
+virtual env
+
+# Activate it
+
+# On Windows:
+env\Scripts\activate
+
+# On macOS/Linux:
+source env/bin/activate
+
+# Makemigration and Migrate
+python manage.py makemigrations
+python manage.py migrate
+
+## Create Super User to create Categories and Products
+python manage.py createsuperuser
+
+## Display or Run Application on Server
+python manage.py runserver
+
+```
